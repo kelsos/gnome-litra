@@ -94,6 +94,7 @@ export class LitraDevice extends EventEmitter {
         this._queue = [];
         this._inflight = null;
         this._timeoutId = 0;
+        this._setSerial = 0;
         this._cancellable = new Gio.Cancellable();
 
         this._stream = Gio.File.new_for_path(path).open_readwrite(null);
@@ -107,11 +108,15 @@ export class LitraDevice extends EventEmitter {
     }
 
     async refresh() {
+        const serial = this._setSerial;
         const [power, brightness, temperature] = await Promise.all([
             this._request(Cmd.GET_POWER),
             this._request(Cmd.GET_BRIGHTNESS),
             this._request(Cmd.GET_TEMPERATURE),
         ]);
+        // a set issued meanwhile is newer than what we read; keep it
+        if (serial !== this._setSerial)
+            return;
         this.power = power[4] === 1;
         this.brightness = (brightness[4] << 8) | brightness[5];
         this.temperature = (temperature[4] << 8) | temperature[5];
@@ -119,12 +124,14 @@ export class LitraDevice extends EventEmitter {
     }
 
     setPower(on) {
+        this._setSerial++;
         this.power = on;
         this.emit('changed');
         return this._request(Cmd.SET_POWER, () => [this.power ? 1 : 0]);
     }
 
     setBrightness(lumen) {
+        this._setSerial++;
         const {minBrightness, maxBrightness} = this.model;
         this.brightness = Math.round(Math.min(Math.max(lumen, minBrightness), maxBrightness));
         this.emit('changed');
@@ -133,6 +140,7 @@ export class LitraDevice extends EventEmitter {
     }
 
     setTemperature(kelvin) {
+        this._setSerial++;
         const clamped = Math.min(Math.max(kelvin, MIN_TEMPERATURE), MAX_TEMPERATURE);
         this.temperature = Math.round(clamped / TEMPERATURE_STEP) * TEMPERATURE_STEP;
         this.emit('changed');
