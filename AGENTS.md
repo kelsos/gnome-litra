@@ -32,8 +32,8 @@ Glow or Beam from Quick Settings. Plain GJS ES modules, no build step, no npm.
 
 - Follow GNOME Shell's JS style: 4 space indent, single quotes, trailing
   commas, `{a, b}` object spacing, braces omitted on single-line `if` bodies.
-- Every `GLib.timeout_add` source id is stored and removed in `destroy()`;
-  extensions.gnome.org review rejects leaked sources and signal handlers.
+- Every `GLib.timeout_add` source id is stored and removed in `destroy()`, and
+  every signal handler is disconnected, so disable/enable leaves nothing behind.
 - Do not create objects or connect signals at module scope; do it in
   `enable()` and undo all of it in `disable()`.
 - Log through `console.warn`/`logError`, prefixed with `Litra:` where it is a
@@ -53,8 +53,7 @@ journalctl --user -f -o cat /usr/bin/gnome-shell   # logs
 Check: toggle on/off, both sliders, physical buttons updating the UI, unplug
 and replug, suspend and resume, and disabling the extension without errors.
 
-## Releasing
+## Commits
 
-Commits use conventional commits (`fix: ...`, `feat: ...`). To release, push a
-`v*` tag; `.github/workflows/release.yml` packs the zip and attaches it to a
-GitHub release. Upload that zip to extensions.gnome.org by hand.
+Use conventional commits (`fix: ...`, `feat: ...`). The extension is for
+personal use and is not published to extensions.gnome.org.

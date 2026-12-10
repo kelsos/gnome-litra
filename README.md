@@ -33,12 +33,6 @@ To try changes without logging out, run a nested shell:
 dbus-run-session -- gnome-shell --devkit --wayland
 ```
 
-To build a zip for extensions.gnome.org:
-
-```sh
-gnome-extensions pack --force --extra-source=litra.js --extra-source=LICENSE
-```
-
 ## Protocol
 
 20 byte output reports of the form `11 ff 04 <cmd> <args...>`, zero padded. The
