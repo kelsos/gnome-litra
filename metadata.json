@@ -1,0 +1,7 @@
+{
+  "uuid": "litra@kelsos.github.io",
+  "name": "Litra",
+  "description": "Control a Logitech Litra Glow or Beam from Quick Settings: power, brightness and color temperature.",
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
+  "url": "https://github.com/kelsos/gnome-litra"
+}
