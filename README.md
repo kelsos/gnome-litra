@@ -49,7 +49,7 @@ device answers every command with a report echoing `<cmd>` in byte 3.
 | `0x01` | get power        | reply byte 4: `1` on, `0` off        |
 | `0x1c` | set power        | `01` on, `00` off                    |
 | `0x31` | get brightness   | reply bytes 4-5: lumen, big endian   |
-| `0x4c` | set brightness   | lumen, big endian (Glow 20-250)      |
+| `0x4c` | set brightness   | lumen, big endian (Glow 20-250, Beam 30-400) |
 | `0x81` | get temperature  | reply bytes 4-5: kelvin, big endian  |
 | `0x9c` | set temperature  | kelvin, big endian (2700-6500)       |
 
