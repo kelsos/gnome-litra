@@ -76,6 +76,8 @@ class LitraToggle extends QuickMenuToggle {
 
         this._brightnessItem = new SliderItem(ICON_NAME, 'Brightness');
         this._brightnessItem.onChange(value => {
+            if (!this._device)
+                return;
             const {minBrightness, maxBrightness} = this._device.model;
             this._device.setBrightness(minBrightness + value * (maxBrightness - minBrightness))
                 .catch(logError);
@@ -84,7 +86,7 @@ class LitraToggle extends QuickMenuToggle {
 
         this._temperatureItem = new SliderItem('weather-clear-symbolic', 'Color temperature');
         this._temperatureItem.onChange(value => {
-            this._device.setTemperature(
+            this._device?.setTemperature(
                 MIN_TEMPERATURE + value * (MAX_TEMPERATURE - MIN_TEMPERATURE))
                 .catch(logError);
         });
